@@ -49,12 +49,12 @@ class DistanceSensorTab:
             self.buttons.append(btn)
 
         tk.Label(button_zone, text=constants.GAIN).grid(row=0, column=1, padx=0)
-        self.gain = ttkbs.Entry(button_zone, width=6)
+        self.gain = ttkbs.Entry(button_zone, width=12)
         self.gain.grid(row=0, column=2, padx=0)
         self.gain.insert(0, "1")
 
         tk.Label(button_zone, text=constants.OFFSET).grid(row=0, column=3, padx=0)
-        self.offset = ttkbs.Entry(button_zone, width=6)
+        self.offset = ttkbs.Entry(button_zone, width=12)
         self.offset.grid(row=0, column=4, padx=0)
         self.offset.insert(0, "0")
 
@@ -76,7 +76,7 @@ class DistanceSensorTab:
         )
 
         tk.Label(button_zone, text=constants.RUNTIME).grid(row=2, column=1, padx=0)
-        self.runtime = ttkbs.Entry(button_zone, width=6)
+        self.runtime = ttkbs.Entry(button_zone, width=12)
         self.runtime.grid(row=2, column=2, padx=0)
         self.runtime.insert(0, "5")
 
@@ -132,7 +132,7 @@ class DistanceSensorTab:
 
         self._draw_axes()
 
-        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=10)
+        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=20)
         self.output_box.grid(row=1, column=1, sticky="nsew", padx=10, pady=10)
         self.output_box.config(state="disabled")
 

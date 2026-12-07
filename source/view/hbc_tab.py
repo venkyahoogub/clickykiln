@@ -62,7 +62,7 @@ class HbcTab:
         
         # --- Adding 1 text box to get user input for device serial number ---
         tk.Label(button_zone, text="Serial #").grid(row=0, column=1, padx=0)
-        self.serial_number_entry = ttkbs.Entry(button_zone, width=9)
+        self.serial_number_entry = ttkbs.Entry(button_zone, width=18)
         self.serial_number_entry.grid(row=0, column=2, padx=0)
 
         add_button(constants.SET_DEVICE_SERIAL_NUMBER, lambda: run_command_with_spinner_buttons_info(
@@ -92,12 +92,12 @@ class HbcTab:
 
 	    # --- Adding 2 text boxes to get user input for top, bot nir LED values ---
         tk.Label(button_zone, text="Top %").grid(row=8, column=1, padx=0)
-        self.top_entry = ttkbs.Entry(button_zone, width=3)
+        self.top_entry = ttkbs.Entry(button_zone, width=6)
         self.top_entry.grid(row=8, column=2, padx=0)
         self.top_entry.insert(0, "0")
 
         tk.Label(button_zone, text="Bot %").grid(row=8, column=3, padx=0)
-        self.bot_entry = ttkbs.Entry(button_zone, width=3)
+        self.bot_entry = ttkbs.Entry(button_zone, width=6)
         self.bot_entry.grid(row=8, column=4, padx=0)
         self.bot_entry.insert(0, "0")
 
@@ -114,7 +114,7 @@ class HbcTab:
 
         # --- Adding 1 text box to get user input for fixation LED values ---
         tk.Label(button_zone, text="Fix").grid(row=9, column=1, padx=0)
-        self.fixation_entry = ttkbs.Entry(button_zone, width=3)
+        self.fixation_entry = ttkbs.Entry(button_zone, width=6)
         self.fixation_entry.grid(row=9, column=2, padx=0)
         self.fixation_entry.insert(0, "10")
 
@@ -130,12 +130,12 @@ class HbcTab:
 
         # --- Adding 2 text boxes to get user input for frequency_hz, duration_ms camera trigger values ---
         tk.Label(button_zone, text="Frequency(hz)").grid(row=10, column=1, padx=0)
-        self.frequency = ttkbs.Entry(button_zone, width=3)
+        self.frequency = ttkbs.Entry(button_zone, width=6)
         self.frequency.grid(row=10, column=2, padx=0)
         self.frequency.insert(0, "7")
 
         tk.Label(button_zone, text="Duration(ms)").grid(row=10, column=3, padx=0)
-        self.duration_c = ttkbs.Entry(button_zone, width=3)
+        self.duration_c = ttkbs.Entry(button_zone, width=6)
         self.duration_c.grid(row=10, column=4, padx=0)
         self.duration_c.insert(0, "30")
 
@@ -152,12 +152,12 @@ class HbcTab:
         
         # --- Adding 2 text boxes to get user input for dac_counts, duration_ms UV diagnostics ---
         tk.Label(button_zone, text="DAC counts").grid(row=11, column=1, padx=0)
-        self.dac = ttkbs.Entry(button_zone, width=3)
+        self.dac = ttkbs.Entry(button_zone, width=6)
         self.dac.grid(row=11, column=2, padx=0)
         self.dac.insert(0, "5000")
 
         tk.Label(button_zone, text="Duration(ms)").grid(row=11, column=3, padx=0)
-        self.duration = ttkbs.Entry(button_zone, width=3)
+        self.duration = ttkbs.Entry(button_zone, width=6)
         self.duration.grid(row=11, column=4, padx=0)
         self.duration.insert(0, "3000")
 
@@ -174,12 +174,12 @@ class HbcTab:
 
         # --- Adding 2 text boxes to get user input for irradiance, dac_counts for HBC calibration ---
         tk.Label(button_zone, text="Irradiance (3-45)").grid(row=12, column=1, padx=0)
-        self.irr = ttkbs.Entry(button_zone, width=3)
+        self.irr = ttkbs.Entry(button_zone, width=6)
         self.irr.grid(row=12, column=2, padx=0)
         self.irr.insert(0, constants.PROTO_DEFAULT_IRR)
 
         tk.Label(button_zone, text="DAC Counts").grid(row=12, column=3, padx=0)
-        self.dac_c = ttkbs.Entry(button_zone, width=3)
+        self.dac_c = ttkbs.Entry(button_zone, width=6)
         self.dac_c.grid(row=12, column=4, padx=0)
         self.dac_c.insert(0, constants.PROTO_DEFAULT_DAC)
 
@@ -201,7 +201,7 @@ class HbcTab:
         
     def _build_output_area(self):
         """Create output text box + toggle frame."""
-        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=10)
+        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=20)
         self.output_box.grid(row=1, column=1, sticky="nsew", padx=10, pady=10)
         self.output_box.config(state="disabled")
 

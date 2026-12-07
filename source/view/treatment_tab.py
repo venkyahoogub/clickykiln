@@ -55,22 +55,22 @@ class TreatmentTab:
         
         # --- Adding 4 text box to get user input for starting pulsed treatments ---
         tk.Label(button_zone, text=constants.IRRADIANCE).grid(row=0, column=1, padx=0)
-        self.irradiance_mw_per_cm_p = ttkbs.Entry(button_zone, width=5)
+        self.irradiance_mw_per_cm_p = ttkbs.Entry(button_zone, width=10)
         self.irradiance_mw_per_cm_p.grid(row=0, column=2, padx=0)
         self.irradiance_mw_per_cm_p.insert(0, str(DEFAULT_IRRADIANCE_MW))
 
         tk.Label(button_zone, text=constants.TREATMENT_TIME).grid(row=0, column=3, padx=0)
-        self.treatment_time_ms_p = ttkbs.Entry(button_zone, width=5)
+        self.treatment_time_ms_p = ttkbs.Entry(button_zone, width=10)
         self.treatment_time_ms_p.grid(row=0, column=4, padx=0)
         self.treatment_time_ms_p.insert(0, str(DEFAULT_TREATMENT_TIME_MS))
 
         tk.Label(button_zone, text=constants.PULSE_ON).grid(row=1, column=1, padx=0)
-        self.pulse_on_time_ms_p = ttkbs.Entry(button_zone, width=5)
+        self.pulse_on_time_ms_p = ttkbs.Entry(button_zone, width=10)
         self.pulse_on_time_ms_p.grid(row=1, column=2, padx=0)
         self.pulse_on_time_ms_p.insert(0, str(DEFAULT_PULSE_ON_MS))
 
         tk.Label(button_zone, text=constants.PULSE_OFF).grid(row=1, column=3, padx=0)
-        self.pulse_off_time_ms_p = ttkbs.Entry(button_zone, width=5)
+        self.pulse_off_time_ms_p = ttkbs.Entry(button_zone, width=10)
         self.pulse_off_time_ms_p.grid(row=1, column=4, padx=0)
         self.pulse_off_time_ms_p.insert(0, str(DEFAULT_PULSE_OFF_MS))
 
@@ -85,12 +85,12 @@ class TreatmentTab:
 
         # --- Adding 2 text box to get user input for starting continuous treatments ---
         tk.Label(button_zone, text=constants.IRRADIANCE).grid(row=4, column=1, padx=0)
-        self.irradiance_mw_per_cm2_cw = ttkbs.Entry(button_zone, width=5)
+        self.irradiance_mw_per_cm2_cw = ttkbs.Entry(button_zone, width=10)
         self.irradiance_mw_per_cm2_cw.grid(row=4, column=2, padx=0)
         self.irradiance_mw_per_cm2_cw.insert(0, str(DEFAULT_IRRADIANCE_MW))
 
         tk.Label(button_zone, text=constants.TREATMENT_TIME).grid(row=4, column=3, padx=0)
-        self.treatment_time_ms_cw = ttkbs.Entry(button_zone, width=5)
+        self.treatment_time_ms_cw = ttkbs.Entry(button_zone, width=10)
         self.treatment_time_ms_cw.grid(row=4, column=4, padx=0)
         self.treatment_time_ms_cw.insert(0, str(DEFAULT_TREATMENT_TIME_MS))
 
@@ -102,7 +102,7 @@ class TreatmentTab:
         
         # --- Adding 1 text box to get user input for demo treatment ---
         tk.Label(button_zone, text=constants.TREATMENT_TIME).grid(row=7, column=1, padx=0)
-        self.treatment_time_ms_d = ttkbs.Entry(button_zone, width=5)
+        self.treatment_time_ms_d = ttkbs.Entry(button_zone, width=10)
         self.treatment_time_ms_d.grid(row=7, column=2, padx=0)
         self.treatment_time_ms_d.insert(0, str(DEFAULT_TREATMENT_TIME_MS))
 
@@ -113,22 +113,22 @@ class TreatmentTab:
         
         # --- Adding 4 text box to get user input for UV device settings ---
         tk.Label(button_zone, text=constants.UV_DEVICE_SETTINGS_PD1).grid(row=9, column=1, padx=0)
-        self.pd1_gain_count = ttkbs.Entry(button_zone, width=5)
+        self.pd1_gain_count = ttkbs.Entry(button_zone, width=10)
         self.pd1_gain_count.grid(row=9, column=2, padx=0)
         self.pd1_gain_count.insert(0, "0")
 
         tk.Label(button_zone, text=constants.UV_DEVICE_SETTINGS_PD2).grid(row=9, column=3, padx=0)
-        self.pd2_gain_count = ttkbs.Entry(button_zone, width=5)
+        self.pd2_gain_count = ttkbs.Entry(button_zone, width=10)
         self.pd2_gain_count.grid(row=9, column=4, padx=0)
         self.pd2_gain_count.insert(0, "512")
 
         tk.Label(button_zone, text=constants.UV_DEVICE_SETTINGS_PD3).grid(row=10, column=1, padx=0)
-        self.pd3_gain_count = ttkbs.Entry(button_zone, width=5)
+        self.pd3_gain_count = ttkbs.Entry(button_zone, width=10)
         self.pd3_gain_count.grid(row=10, column=2, padx=0)
         self.pd3_gain_count.insert(0, "256")
 
         tk.Label(button_zone, text=constants.UV_DEVICE_SETTINGS_PI).grid(row=10, column=3, padx=0)
-        self.pi_gain_count = ttkbs.Entry(button_zone, width=5)
+        self.pi_gain_count = ttkbs.Entry(button_zone, width=10)
         self.pi_gain_count.grid(row=10, column=4, padx=0)
         self.pi_gain_count.insert(0, "1023")
 
@@ -144,7 +144,7 @@ class TreatmentTab:
         
     def _build_output_area(self):
         """Create output text box + toggle frame."""
-        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=10)
+        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=20)
         self.output_box.grid(row=1, column=1, sticky="nsew", padx=10, pady=10)
         self.output_box.config(state="disabled")
 

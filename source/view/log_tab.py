@@ -11,7 +11,7 @@ class LoggingTab:
         self.output_box = scrolledtext.ScrolledText(
             self.tab,
             width=120,
-            height=40
+            height=80
         )
         self.output_box.pack(fill="both", expand=True)
         self.output_box.config(state="disabled")

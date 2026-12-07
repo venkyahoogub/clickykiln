@@ -129,7 +129,7 @@ class UvcTab:
         )
 
         tk.Label(button_zone, text=constants.UVC_PAUSE_TIME).grid(row=7, column=1, padx=0)
-        self.pause_time = ttkbs.Entry(button_zone, width=5)
+        self.pause_time = ttkbs.Entry(button_zone, width=10)
         self.pause_time.grid(row=7, column=2, padx=0)
         self.pause_time.insert(0, "0")
 
@@ -142,7 +142,7 @@ class UvcTab:
         )
 
     def _build_output_area(self):
-        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=10)
+        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=20)
         self.output_box.grid(row=1, column=1, sticky="nsew", padx=10, pady=10)
         self.output_box.config(state="disabled")
 

@@ -1,6 +1,8 @@
 # Installing and Using the iLink Test Tool #
 #### **_Note: This can only be executed and run if you have the required hardware. You will also need to be connected to the UVC_**
 
+On smaller screens, use the scrollbars along the bottom and right of the tabs to reach hidden tab labels and controls. Output and log boxes have their own scrollbars.
+
 ### Step 1: Install the needed libraries and dependencies for local testing
 #### Pre-requisite: Clone the repo (git@bitbucket.org:glaukos-east/ilink-test-tool.git) and cd into the ilink-test-tool repo first before running the commands below.
 
