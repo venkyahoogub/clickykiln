@@ -67,17 +67,17 @@ class MotorFanTab:
         
         # --- Adding 3 text box to get user input for motor movements ---
         tk.Label(button_zone, text=constants.MOVE_MOTORS_X).grid(row=0, column=1, padx=0)
-        self.move_x_mm = ttkbs.Entry(button_zone, width=5)
+        self.move_x_mm = ttkbs.Entry(button_zone, width=10)
         self.move_x_mm.grid(row=0, column=2, padx=0)
         self.move_x_mm.insert(0, "0")
 
         tk.Label(button_zone, text=constants.MOVE_MOTORS_Y).grid(row=1, column=1, padx=0)
-        self.move_y_mm = ttkbs.Entry(button_zone, width=5)
+        self.move_y_mm = ttkbs.Entry(button_zone, width=10)
         self.move_y_mm.grid(row=1, column=2, padx=0)
         self.move_y_mm.insert(0, "0")
 
         tk.Label(button_zone, text=constants.MOVE_MOTORS_Z).grid(row=2, column=1, padx=0)
-        self.move_z_mm = ttkbs.Entry(button_zone, width=5)
+        self.move_z_mm = ttkbs.Entry(button_zone, width=10)
         self.move_z_mm.grid(row=2, column=2, padx=0)
         self.move_z_mm.insert(0, "0")
 
@@ -227,7 +227,7 @@ class MotorFanTab:
 
     def _build_output_area(self):
         """Create output text box + toggle frame."""
-        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=10)
+        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=20)
         self.output_box.grid(row=1, column=1, sticky="nsew", padx=10, pady=10)
         self.output_box.config(state="disabled")
 

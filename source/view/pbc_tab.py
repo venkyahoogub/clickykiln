@@ -101,17 +101,17 @@ class PbcTab:
         # --- LED controls ---
         # --- static
         tk.Label(button_zone, text=constants.LED_RED).grid(row=8, column=1, padx=0)
-        self.led_red_s = ttkbs.Entry(button_zone, width=5)
+        self.led_red_s = ttkbs.Entry(button_zone, width=10)
         self.led_red_s.grid(row=8, column=2, padx=0)
         self.led_red_s.insert(0, "0")
 
         tk.Label(button_zone, text=constants.LED_GREEN).grid(row=9, column=1, padx=0)
-        self.led_green_s = ttkbs.Entry(button_zone, width=5)
+        self.led_green_s = ttkbs.Entry(button_zone, width=10)
         self.led_green_s.grid(row=9, column=2, padx=0)
         self.led_green_s.insert(0, "0")
 
         tk.Label(button_zone, text=constants.LED_BLUE).grid(row=10, column=1, padx=0)
-        self.led_blue_s = ttkbs.Entry(button_zone, width=5)
+        self.led_blue_s = ttkbs.Entry(button_zone, width=10)
         self.led_blue_s.grid(row=10, column=2, padx=0)
         self.led_blue_s.insert(0, "0")
 
@@ -124,22 +124,22 @@ class PbcTab:
 
         # --- pulsed
         tk.Label(button_zone, text=constants.LED_RED).grid(row=12, column=1, padx=0)
-        self.led_red_p = ttkbs.Entry(button_zone, width=5)
+        self.led_red_p = ttkbs.Entry(button_zone, width=10)
         self.led_red_p.grid(row=12, column=2, padx=0)
         self.led_red_p.insert(0, "0")
 
         tk.Label(button_zone, text=constants.LED_GREEN).grid(row=13, column=1, padx=0)
-        self.led_green_p = ttkbs.Entry(button_zone, width=5)
+        self.led_green_p = ttkbs.Entry(button_zone, width=10)
         self.led_green_p.grid(row=13, column=2, padx=0)
         self.led_green_p.insert(0, "0")
 
         tk.Label(button_zone, text=constants.LED_BLUE).grid(row=14, column=1, padx=0)
-        self.led_blue_p = ttkbs.Entry(button_zone, width=5)
+        self.led_blue_p = ttkbs.Entry(button_zone, width=10)
         self.led_blue_p.grid(row=14, column=2, padx=0)
         self.led_blue_p.insert(0, "0")
 
         tk.Label(button_zone, text=constants.PULSE_PERIOD).grid(row=15, column=1, padx=0)
-        self.pulse_period_ms_p = ttkbs.Entry(button_zone, width=5)
+        self.pulse_period_ms_p = ttkbs.Entry(button_zone, width=10)
         self.pulse_period_ms_p.grid(row=15, column=2, padx=0)
         self.pulse_period_ms_p.insert(0, "0")
 
@@ -210,7 +210,7 @@ class PbcTab:
 
     def _build_output_area(self):
         """Create output text box + toggle frame."""
-        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=10)
+        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=20)
         self.output_box.grid(row=1, column=1, sticky="nsew", padx=10, pady=10)
         self.output_box.config(state="disabled")
 

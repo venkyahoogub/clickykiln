@@ -7,6 +7,7 @@ from source.common_utilities.text_redirector import TextRedirector
 from source.common_utilities import constants
 from source.common_utilities import startup_log_listener
 from view.ilink_view import resource_path
+from view.scrollable_notebook import ScrollableNotebook
 from view.pbc_tab import PbcTab
 from view.hbc_tab import HbcTab
 #from view.uvc_tab import UvcTab
@@ -26,7 +27,9 @@ class IlinkTestToolGui:
         self.root = ttkbs.Window(themename="cyborg")
         ilink_test_tool_version = get_toolversion.get_toolversion_info()
         self.root.title(f"iLink Engineering Tool - {ilink_test_tool_version}")
-        self.root.geometry("1000x1000")
+        width = min(1000, self.root.winfo_screenwidth())
+        height = min(1000, self.root.winfo_screenheight() - 50)
+        self.root.geometry(f"{width}x{height}")
 
         self._setup_layout()
         self._setup_tabs()
@@ -51,8 +54,9 @@ class IlinkTestToolGui:
         self.main_frame.columnconfigure(0, weight=1)
 
     def _setup_tabs(self):
-        self.tab_control = ttkbs.Notebook(self.main_frame)
-        self.tab_control.grid(row=0, column=0, sticky="nsew")
+        self.scrollable_tabs = ScrollableNotebook(self.main_frame)
+        self.scrollable_tabs.grid(row=0, column=0, sticky="nsew")
+        self.tab_control = self.scrollable_tabs.notebook
 
         self.pbc_tab = PbcTab(self.tab_control)
         self.hbc_tab = HbcTab(self.tab_control)
@@ -77,7 +81,7 @@ class IlinkTestToolGui:
         self._previous_tab_index = 0
 
         # Bind tab change event
-        self.tab_control.bind("<<NotebookTabChanged>>", self._on_tab_changed)
+        self.tab_control.bind("<<NotebookTabChanged>>", self._on_tab_changed, add="+")
 
     def _on_tab_changed(self, event):
         selected_index = self.tab_control.index(self.tab_control.select())
@@ -125,7 +129,7 @@ class IlinkTestToolGui:
         img_small = img.subsample(4, 4)
 
         image_frame = ttkbs.Frame(self.root)
-        image_frame.grid(row=2, column=2, sticky="se")
+        image_frame.grid(row=1, column=0, sticky="se")
         image_label = ttkbs.Label(image_frame, image=img_small)
         image_label.image = img_small
         image_label.grid(row=0, column=0, padx=10, pady=10, sticky="se")

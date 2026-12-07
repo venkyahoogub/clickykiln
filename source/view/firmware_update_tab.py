@@ -67,7 +67,7 @@ class FirmwareUpdaterTab:
 
     def _build_output_area(self):
         """Create output text box + toggle frame."""
-        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=10)
+        self.output_box = scrolledtext.ScrolledText(self.tab, width=75, height=20)
         self.output_box.grid(row=1, column=1, sticky="nsew", padx=10, pady=10)
         self.output_box.config(state="disabled")
 
